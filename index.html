@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f3ee" id="meta-theme-color" />
+
+    <title>Adrian Havis Yandisa — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Adrian Havis Yandisa, Full-Stack Developer yang berfokus pada PHP, Laravel, dan Tailwind CSS. Mahasiswa Manajemen Informatika dengan ketertarikan pada sistem informasi, kontrol akses, dan keamanan aplikasi web."
+    />
+    <meta name="author" content="Adrian Havis Yandisa" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adrian Havis Yandisa — Portofolio" />
+    <meta property="og:title" content="Adrian Havis Yandisa — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Portofolio Adrian Havis Yandisa: PHP, Laravel, Tailwind CSS, sistem informasi, dan eksperimen AI API gateway."
+    />
+    <meta property="og:image" content="/data/foto/Yan.PNG" id="meta-og-image" />
+    <meta property="og:image:alt" content="Foto profil Adrian Havis Yandisa" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Adrian Havis Yandisa — Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Portofolio Adrian Havis Yandisa: PHP, Laravel, Tailwind CSS, sistem informasi, dan eksperimen AI API gateway."
+    />
+    <meta name="twitter:image" content="/data/foto/Yan.PNG" id="meta-twitter-image" />
+
+    <!-- Favicon uses the provided local logo -->
+    <link rel="icon" type="image/svg+xml" href="/data/logo/adrian-logo.svg" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong theme. Light stays the default. -->
+    <script>
+      ;(function () {
+        try {
+          if (localStorage.getItem('adrian-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark')
+          }
+        } catch (error) {
+          /* localStorage can be unavailable in private contexts */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 24px; font-family: system-ui, sans-serif">
+        Portofolio ini membutuhkan JavaScript. Silakan aktifkan JavaScript di
+        browser Anda, lalu muat ulang halaman. / This portfolio requires
+        JavaScript. Please enable it and reload the page.
+      </div>
+    </noscript>
+    <script type="module" src="/app/main.jsx"></script>
+  </body>
+</html>

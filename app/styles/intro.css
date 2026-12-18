@@ -1,0 +1,277 @@
+/* ---------------------------------------------------------------------------
+   Fullscreen logo intro (every full page load, ~2.55s total)
+   Timeline: Intro plays for 1.95s → `intro--leaving` lifts the curtain (.6s)
+   while the logo scales up to fill the screen → App unmounts the overlay.
+--------------------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter);
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--ink);
+  will-change: transform;
+}
+
+.intro--leaving {
+  pointer-events: none;
+  animation: introLift 0.6s var(--ease-in-out) forwards;
+}
+
+.intro__wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(46rem 40rem at 82% 16%, var(--ambient-blue) 0%, transparent 65%),
+    radial-gradient(44rem 40rem at 12% 88%, var(--ambient-green) 0%, transparent 65%);
+  animation: introWash 2.4s ease-in-out both;
+  pointer-events: none;
+}
+
+.intro__wash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 6) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 45%, transparent 94%);
+  mask-image: linear-gradient(to bottom, transparent 8%, #000 45%, transparent 94%);
+}
+
+.intro__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: introFade 0.7s var(--ease-out) 0.1s both;
+}
+
+.intro__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  animation: softPulse 1.8s ease-in-out infinite;
+}
+
+.intro__center {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.intro__logo {
+  width: clamp(220px, 44vw, 460px);
+  color: var(--ink);
+  transform-origin: center center;
+  animation: introLogoIn 1.95s cubic-bezier(0.2, 0.66, 0.2, 1) both;
+  will-change: transform, opacity;
+}
+
+.intro--leaving .intro__logo {
+  animation: introLogoOut 0.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.intro__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: introFade 0.7s var(--ease-out) 0.25s both;
+}
+
+.intro--leaving .intro__top,
+.intro--leaving .intro__bottom {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.intro__loading {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 0.66rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.intro__dots {
+  display: inline-flex;
+  margin-left: 0.1rem;
+}
+
+.intro__dots i {
+  font-style: normal;
+  opacity: 0.25;
+  animation: introDot 1.3s ease-in-out infinite;
+}
+
+.intro__dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.intro__dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.intro__skip-wrap {
+  flex: none;
+}
+
+.intro__skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem 0.55rem 1.05rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background-color: color-mix(in srgb, var(--bg-raised) 72%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s var(--ease-out);
+}
+
+.intro__skip:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+.intro__skip-key {
+  padding: 0.16rem 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+@keyframes introLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(8px);
+  }
+  24% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1.01);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.25);
+    filter: blur(0);
+  }
+}
+
+@keyframes introLogoOut {
+  0% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(7.5);
+  }
+}
+
+@keyframes introLift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes introWash {
+  0% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes introDot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 599px) {
+  .intro__top {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .intro__loading {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .intro__logo {
+    width: clamp(210px, 62vw, 330px);
+  }
+
+  .intro__skip-key {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}

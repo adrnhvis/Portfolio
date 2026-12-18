@@ -1,0 +1,98 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — "White Editorial" (default, light) + dark editorial theme.
+   Only the neutral palette swaps; the blue / green accents stay in the same
+   families so the atmosphere is consistent in both themes.
+--------------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Archivo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Cascadia Code', Menlo,
+    Consolas, monospace;
+
+  /* Light (default) */
+  --bg: #f4f2ec;
+  --bg-raised: #fbfaf6;
+  --bg-sunken: #eae6dd;
+  --ink: #111214;
+  --ink-soft: #34373d;
+  --muted: #5b5f67;
+  --line: #d6d1c6;
+  --line-strong: #141518;
+
+  --accent-blue: #1c45dd;
+  --accent-green: #0b7449;
+  --on-accent: #ffffff;
+  --gradient: linear-gradient(120deg, #1c45dd 0%, #1b62b8 48%, #0b7449 100%);
+  --gradient-soft: linear-gradient(120deg, rgba(28, 69, 221, 0.09), rgba(11, 116, 73, 0.1));
+  --slab: linear-gradient(155deg, #2148d8 0%, #1d5fa8 52%, #0c7a4f 100%);
+
+  --ambient-blue: rgba(44, 88, 236, 0.2);
+  --ambient-green: rgba(20, 160, 108, 0.18);
+  --orb-blue: rgba(42, 86, 235, 0.2);
+  --orb-green: rgba(20, 160, 108, 0.17);
+
+  --footer-bg: #0f1216;
+  --footer-ink: #f2f0ea;
+  --footer-muted: #9299a3;
+  --footer-line: rgba(255, 255, 255, 0.13);
+  --footer-accent: #9db4ff;
+
+  --shadow-color: 20 22 28;
+  --selection-bg: #1c45dd;
+  --selection-ink: #ffffff;
+  --focus: #1c45dd;
+
+  /* Layout */
+  --header-h: 4.5rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max-w: 86rem;
+  --section-pad: clamp(5rem, 9.5vw, 8.75rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b0d10;
+  --bg-raised: #12161c;
+  --bg-sunken: #07090c;
+  --ink: #f2f0ea;
+  --ink-soft: #cfd3d9;
+  --muted: #9aa1ab;
+  --line: #262c34;
+  --line-strong: #f2f0ea;
+
+  --accent-blue: #8faaff;
+  --accent-green: #5fd9a5;
+  --on-accent: #07100c;
+  --gradient: linear-gradient(120deg, #8faaff 0%, #6cc8e8 48%, #5fd9a5 100%);
+  --gradient-soft: linear-gradient(120deg, rgba(143, 170, 255, 0.13), rgba(95, 217, 165, 0.11));
+  --slab: linear-gradient(155deg, #2b53e0 0%, #1c6a9c 52%, #0e7d57 100%);
+
+  --ambient-blue: rgba(70, 110, 255, 0.22);
+  --ambient-green: rgba(34, 190, 130, 0.18);
+  --orb-blue: rgba(70, 110, 255, 0.22);
+  --orb-green: rgba(34, 190, 130, 0.16);
+
+  --footer-bg: #06080b;
+  --footer-ink: #f2f0ea;
+  --footer-muted: #8b929d;
+  --footer-line: rgba(255, 255, 255, 0.11);
+  --footer-accent: #9db4ff;
+
+  --shadow-color: 0 0 0;
+  --selection-bg: #8faaff;
+  --selection-ink: #07100c;
+  --focus: #8faaff;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --header-h: 4.25rem;
+  }
+}

@@ -1,0 +1,352 @@
+/* ---------------------------------------------------------------------------
+   Experience
+--------------------------------------------------------------------------- */
+.exp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+  column-gap: clamp(2.25rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.exp__main {
+  min-width: 0;
+}
+
+.exp__intro {
+  max-width: 46ch;
+  font-size: clamp(1.15rem, 1.85vw, 1.45rem);
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.exp__role {
+  display: grid;
+  grid-template-columns: 3px minmax(0, 1fr);
+  column-gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 26px 50px -38px rgb(var(--shadow-color) / 0.4);
+}
+
+.exp__role-bar {
+  border-radius: 999px;
+  background: var(--gradient);
+}
+
+.exp__role-body {
+  min-width: 0;
+}
+
+.exp__role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exp__role-label {
+  color: var(--accent-blue);
+}
+
+.exp__role-context {
+  color: var(--muted);
+}
+
+.exp__role-title {
+  margin-top: 1rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-weight: 730;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.exp__role-type {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-green);
+}
+
+.exp__desc {
+  max-width: 56ch;
+  margin-top: 1.1rem;
+  font-size: clamp(0.97rem, 1.1vw, 1.03rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.exp__aside {
+  min-width: 0;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.exp__aside-title {
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.exp__skill {
+  display: grid;
+  grid-template-columns: 2.7rem minmax(0, 1fr);
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp__skill:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.exp__skill-num {
+  font-size: 1.35rem;
+  line-height: 1.05;
+  color: var(--accent-green);
+}
+
+.exp__skill-title {
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.exp__skill-desc {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Contact
+--------------------------------------------------------------------------- */
+.contact {
+  overflow: clip;
+}
+
+.contact__glow {
+  position: absolute;
+  top: 4%;
+  right: -14rem;
+  z-index: 0;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 42%, var(--orb-blue) 0%, transparent 58%),
+    radial-gradient(circle at 64% 64%, var(--orb-green) 0%, transparent 58%);
+  filter: blur(10px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+  column-gap: clamp(2.25rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.contact__main {
+  min-width: 0;
+}
+
+.contact__lead {
+  max-width: 44ch;
+  font-size: clamp(1.15rem, 1.85vw, 1.45rem);
+  line-height: 1.52;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.contact__email-block {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.contact__label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact__email {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.4vw, 1rem);
+  max-width: 100%;
+  margin-top: 0.4rem;
+  padding-bottom: 0.12em;
+  font-size: clamp(1.55rem, 5.1vw, 4rem);
+  font-weight: 720;
+  line-height: 1.12;
+  letter-spacing: -0.042em;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  transition: color 0.3s ease, background-size 0.5s var(--ease-out);
+}
+
+.contact__email:hover {
+  color: var(--accent-blue);
+  background-size: 38% 2px;
+}
+
+.contact__email-icon {
+  flex: none;
+  width: 0.56em;
+  height: 0.56em;
+  color: var(--accent-blue);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.contact__email:hover .contact__email-icon {
+  transform: translate(4px, -4px);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.contact__copy.is-copied {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.contact__copy.is-copied:hover {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.contact__status {
+  min-height: 1.3em;
+  margin-top: 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--accent-green);
+}
+
+.contact__note {
+  max-width: 50ch;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.contact__socials {
+  min-width: 0;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contact__social-title {
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.contact__social-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.25s ease;
+}
+
+.contact__social-name {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.contact__social-handle {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.contact__social-icon {
+  color: var(--muted);
+  transition: transform 0.35s var(--ease-out), color 0.25s ease;
+}
+
+.contact__social-link:hover {
+  color: var(--accent-blue);
+}
+
+.contact__social-link:hover .contact__social-handle {
+  color: var(--accent-blue);
+}
+
+.contact__social-link:hover .contact__social-icon {
+  color: var(--accent-blue);
+  transform: translate(3px, -3px);
+}
+
+/* ---------------------------------------------------------------------------
+   Breakpoints — Experience & Contact
+--------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .exp__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+}
+
+@media (max-width: 939px) {
+  .exp__grid,
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .contact__glow {
+    right: -22rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .exp__role {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
+  }
+
+  .exp__role-bar {
+    width: 2.75rem;
+    height: 3px;
+  }
+
+  .contact__social-link {
+    gap: 0.6rem;
+  }
+}

@@ -1,0 +1,53 @@
+/* Entry stylesheet — imported once from app/main.jsx */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+@import './intro.css';
+@import './hero.css';
+@import './sections.css';
+@import './sections-more.css';
+@import './projects.css';
+@import './certificates.css';
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: every decorative animation and transition collapses to an
+   instant state, reveals are never hidden, parallax is neutralised and the
+   cursor light is removed. The intro is skipped in App and hidden here too.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .app.is-entered .hero-anim,
+  .app.is-entered .hero__name-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  [data-parallax-speed] {
+    transform: none !important;
+  }
+
+  .ambient {
+    display: none;
+  }
+}
